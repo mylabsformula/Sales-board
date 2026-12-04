@@ -253,6 +253,58 @@ tr:hover td{background:#fafafa;}
 // 11번가: 건강기능식품 약 11% (Lavita는 판매자할인+서비스료 실제값)
 const PERIODS_DATA = [
   {
+    // 주문파일 Smart(Mylabs_YDY) 112726/113026/120126/120226/120326/120426 공구, Mylabs_1 120326, 11번가 113026·120226
+    // 상품주문번호 기준 중복 제거 후 주문일시 11/28–12/4 건만 집계 (11월 4주차에서 이월된 11/28 주문 포함). 12/5 00:53 주문 1건(파이토좀 상시)은 12월 2주차로 이월
+    // 공구: 김미성약사·몸짱제니약사·쀼약사 파이토좀, [유튜브] 약들약 파이토좀 6박스(13886250688 → 고약사 6개묶음 합산), 약들약 NAD+ 6박스, 약사피셜 리버덱스·써큐·마그네슘 K2(신규), 약사임당 리버덱스, 형제약사 BQ10, 봄약사 베르베린 MS(약사수수료 35% — 기존 기준)
+    // YDY 공구 약사수수료 미반영(기존 기준). 상시 배송비: 배송비 묶음번호 기준 3병 이하 $4.8·4병 이상 $5.8 병수 비율 배분 (공구 3개묶음 $7.3·6개묶음 $8.3)
+    // 이벤트 출고(파이토좀 9·BQ10 6·리버덱스 6·베르베린 MS 10)는 세일즈 무관 — 재고보드에서만 차감
+    // 쿠팡: 해당 기간 주문파일 없음. iHerb: 이번 주 주문 없음
+    id:"2026-12-w1", label:"2026년 12월 1주차",
+    orders:[
+      {label:"Phytosome 6개묶음", channel:"스마트스토어", brand:"YDY", type:"공구", comm_basis:"actual", pharmacist:"고약사", qty:17, settlement:2867923, sales:3060000, cost_usd:104.24, ship_usd:8.3},
+      {label:"Phytosome 3개묶음", channel:"스마트스토어", brand:"YDY", type:"공구", comm_basis:"actual", pharmacist:"김미성약사", qty:117, settlement:10952328, sales:11695000, cost_usd:55.27, ship_usd:7.3},
+      {label:"Phytosome 6개묶음", channel:"스마트스토어", brand:"YDY", type:"공구", comm_basis:"actual", pharmacist:"김미성약사", qty:136, settlement:22947015, sales:24476000, cost_usd:104.24, ship_usd:8.3},
+      {label:"Phytosome 3개묶음", channel:"스마트스토어", brand:"YDY", type:"공구", comm_basis:"actual", pharmacist:"몸짱제니약사", qty:17, settlement:1615294, sales:1700000, cost_usd:55.27, ship_usd:7.3},
+      {label:"Phytosome 6개묶음", channel:"스마트스토어", brand:"YDY", type:"공구", comm_basis:"actual", pharmacist:"몸짱제니약사", qty:12, settlement:2049198, sales:2160000, cost_usd:104.24, ship_usd:8.3},
+      {label:"Berberine MS 3개묶음", channel:"스마트스토어", brand:"Mylabs", type:"공구", comm_basis:"actual", pharmacist:"봄약사", qty:12, settlement:1167338, sales:1224000, cost_usd:42.25, ship_usd:7.3, ph_krw:428400},
+      {label:"Berberine MS 6개묶음", channel:"스마트스토어", brand:"Mylabs", type:"공구", comm_basis:"actual", pharmacist:"봄약사", qty:6, settlement:1081500, sales:1134000, cost_usd:78.2, ship_usd:8.3, ph_krw:396900},
+      {label:"Phytosome 3개묶음", channel:"스마트스토어", brand:"YDY", type:"공구", comm_basis:"actual", pharmacist:"쀼약사", qty:5, settlement:472852, sales:500000, cost_usd:55.27, ship_usd:7.3},
+      {label:"Phytosome 6개묶음", channel:"스마트스토어", brand:"YDY", type:"공구", comm_basis:"actual", pharmacist:"쀼약사", qty:2, settlement:343332, sales:360000, cost_usd:104.24, ship_usd:8.3},
+      {label:"NAD+ 6개묶음", channel:"스마트스토어", brand:"YDY", type:"공구", comm_basis:"actual", pharmacist:"약들약", qty:466, settlement:92730351, sales:97371100, cost_usd:116.24, ship_usd:8.3},
+      {label:"Liver-DEX 3개묶음", channel:"스마트스토어", brand:"YDY", type:"공구", comm_basis:"actual", pharmacist:"약사임당", qty:2, settlement:218486, sales:234000, cost_usd:64.27, ship_usd:7.3},
+      {label:"Circu Pycnogenol 3개묶음", channel:"스마트스토어", brand:"YDY", type:"공구", comm_basis:"actual", pharmacist:"약사피셜", qty:3, settlement:426306, sales:447000, cost_usd:76.27, ship_usd:7.3},
+      {label:"Circu Pycnogenol 6개묶음", channel:"스마트스토어", brand:"YDY", type:"공구", comm_basis:"actual", pharmacist:"약사피셜", qty:1, settlement:227935, sales:239000, cost_usd:146.24, ship_usd:8.3},
+      {label:"Liver-DEX 3개묶음", channel:"스마트스토어", brand:"YDY", type:"공구", comm_basis:"actual", pharmacist:"약사피셜", qty:24, settlement:2670974, sales:2808000, cost_usd:64.27, ship_usd:7.3},
+      {label:"Liver-DEX 6개묶음", channel:"스마트스토어", brand:"YDY", type:"공구", comm_basis:"actual", pharmacist:"약사피셜", qty:10, settlement:1893891, sales:1990000, cost_usd:122.24, ship_usd:8.3},
+      {label:"Magduo K2 3개묶음", channel:"스마트스토어", brand:"YDY", type:"공구", comm_basis:"actual", pharmacist:"약사피셜", qty:2, settlement:120168, sales:126000, cost_usd:37.27, ship_usd:7.3},
+      {label:"Magduo K2 6개묶음", channel:"스마트스토어", brand:"YDY", type:"공구", comm_basis:"actual", pharmacist:"약사피셜", qty:10, settlement:972783, sales:1020000, cost_usd:68.24, ship_usd:8.3},
+      {label:"BQ10 CoQ10 3개묶음", channel:"스마트스토어", brand:"YDY", type:"공구", comm_basis:"actual", pharmacist:"형제약사", qty:23, settlement:2360362, sales:2484000, cost_usd:56.77, ship_usd:7.3},
+      {label:"BQ10 CoQ10 6개묶음", channel:"스마트스토어", brand:"YDY", type:"공구", comm_basis:"actual", pharmacist:"형제약사", qty:20, settlement:3764782, sales:3955000, cost_usd:107.24, ship_usd:8.3},
+      {label:"BQ10 CoQ10 1pk", channel:"스마트스토어", brand:"YDY", type:"상시", comm_basis:"actual", pharmacist:null, qty:13, settlement:584554, sales:624000, cost_usd:20.8, ship_usd:4.31},
+      {label:"BQ10 CoQ10 2pk", channel:"스마트스토어", brand:"YDY", type:"상시", comm_basis:"actual", pharmacist:null, qty:2, settlement:170309, sales:182400, cost_usd:37.78, ship_usd:4.8},
+      {label:"BQ10 CoQ10 3pk", channel:"스마트스토어", brand:"YDY", type:"상시", comm_basis:"actual", pharmacist:null, qty:4, settlement:486624, sales:518400, cost_usd:54.27, ship_usd:4.8},
+      {label:"Berberine MS 1pk", channel:"스마트스토어", brand:"Mylabs", type:"상시", comm_basis:"actual", pharmacist:null, qty:5, settlement:200749, sales:213710, cost_usd:14.53, ship_usd:2.88},
+      {label:"Berberine MS 3pk", channel:"스마트스토어", brand:"Mylabs", type:"상시", comm_basis:"actual", pharmacist:null, qty:3, settlement:327531, sales:348300, cost_usd:39.12, ship_usd:4.17},
+      {label:"Circu Pycnogenol 1pk", channel:"스마트스토어", brand:"YDY", type:"상시", comm_basis:"actual", pharmacist:null, qty:1, settlement:56022, sales:60000, cost_usd:27.79, ship_usd:4.8},
+      {label:"Circu Pycnogenol 3pk", channel:"스마트스토어", brand:"YDY", type:"상시", comm_basis:"actual", pharmacist:null, qty:1, settlement:154500, sales:162000, cost_usd:73.77, ship_usd:4.8},
+      {label:"Liver-DEX 1pk", channel:"스마트스토어", brand:"YDY", type:"상시", comm_basis:"actual", pharmacist:null, qty:20, settlement:1120446, sales:1200000, cost_usd:23.55, ship_usd:4.56},
+      {label:"Liver-DEX 2pk", channel:"스마트스토어", brand:"YDY", type:"상시", comm_basis:"actual", pharmacist:null, qty:16, settlement:1705353, sales:1824000, cost_usd:42.62, ship_usd:4.64},
+      {label:"Liver-DEX 3pk", channel:"스마트스토어", brand:"YDY", type:"상시", comm_basis:"actual", pharmacist:null, qty:5, settlement:756300, sales:810000, cost_usd:60.75, ship_usd:3.78},
+      {label:"Mag up 1pk", channel:"스마트스토어", brand:"Mylabs", type:"상시", comm_basis:"actual", pharmacist:null, qty:1, settlement:27079, sales:29000, cost_usd:10.7, ship_usd:4.8},
+      {label:"Magduo K2 2pk", channel:"스마트스토어", brand:"YDY", type:"상시", comm_basis:"actual", pharmacist:null, qty:1, settlement:46126, sales:49400, cost_usd:24.78, ship_usd:4.8},
+      {label:"Magduo K2 3pk", channel:"스마트스토어", brand:"YDY", type:"상시", comm_basis:"actual", pharmacist:null, qty:3, settlement:198043, sales:210600, cost_usd:34.77, ship_usd:4.8},
+      {label:"NAD+ 1pk", channel:"스마트스토어", brand:"YDY", type:"상시", comm_basis:"actual", pharmacist:null, qty:5, settlement:243807, sales:260000, cost_usd:22.79, ship_usd:4.8},
+      {label:"NAD+ 2pk", channel:"스마트스토어", brand:"YDY", type:"상시", comm_basis:"actual", pharmacist:null, qty:4, settlement:370977, sales:395200, cost_usd:40.78, ship_usd:4.8},
+      {label:"NAD+ 3pk", channel:"스마트스토어", brand:"YDY", type:"상시", comm_basis:"actual", pharmacist:null, qty:4, settlement:527177, sales:561600, cost_usd:58.44, ship_usd:4.47},
+      {label:"Phytosome 1pk", channel:"스마트스토어", brand:"YDY", type:"상시", comm_basis:"actual", pharmacist:null, qty:53, settlement:2042893, sales:2173000, cost_usd:20.02, ship_usd:4.03},
+      {label:"Phytosome 2pk", channel:"스마트스토어", brand:"YDY", type:"상시", comm_basis:"actual", pharmacist:null, qty:53, settlement:3864357, sales:4127700, cost_usd:36.66, ship_usd:4.68},
+      {label:"Phytosome 3pk", channel:"스마트스토어", brand:"YDY", type:"상시", comm_basis:"actual", pharmacist:null, qty:74, settlement:7670863, sales:8188800, cost_usd:52.69, ship_usd:4.72},
+      {label:"VS Formula Prime 1pk", channel:"스마트스토어", brand:"Mylabs", type:"상시", comm_basis:"actual", pharmacist:null, qty:5, settlement:214755, sales:230000, cost_usd:9.99, ship_usd:4.8},
+      {label:"VS Formula Prime 3pk", channel:"스마트스토어", brand:"Mylabs", type:"상시", comm_basis:"actual", pharmacist:null, qty:1, settlement:119229, sales:124200, cost_usd:20.37, ship_usd:4.8},
+      {label:"VS Formula Prime 3pk", channel:"11번가", brand:"Mylabs", type:"상시", comm_basis:"actual", pharmacist:null, qty:2, settlement:209160, sales:276000, cost_usd:20.37, ship_usd:4.8}
+    ]
+  },
+  {
     // 주문파일 Smart(Mylabs_YDY) 112326/112426/112526/112626/112726 공구, Mylabs_1 112626
     // 상품주문번호 기준 중복 제거 후 주문일시 11/21–11/27 건만 집계 (1794행, 3주차에서 이월된 11/21 주문 포함). 11/28 00:07 이후 11건은 11월 5주차로 이월
     // 신규 공구: 김미성약사 × YDY 베르베린 파이토좀(12731615839), 약들약 × YDY NAD+ 6박스(13883838517 — 11/26 '리버덱스 6개묶음' 옵션 193세트는 옵션명 오기, 실제 NAD 출고 확인(11/27) → NAD+ 6개묶음에 합산), 약사피셜 × YDY 리버덱스(13884160017), 형제약사 × YDY 비큐텐 재개
@@ -1080,7 +1132,7 @@ const COST_TABLE = [
 ];
 
 // ── State ─────────────────────────────────────────────────────────────────────
-let RATE=1343.84, rateSrc="캐시(2026-11-27)", selPeriod="all";
+let RATE=1319.7, rateSrc="캐시(2026-12-04)", selPeriod="all";
 const LS="sb_v5";
 function loadExtra(){try{return JSON.parse(localStorage.getItem(LS))||[];}catch{return[];}}
 function allOrders(){return[...PERIODS_DATA.flatMap(p=>p.orders.map(o=>({...o,period:p.id}))),...loadExtra().flatMap(p=>p.orders.map(o=>({...o,period:p.id})))];}
